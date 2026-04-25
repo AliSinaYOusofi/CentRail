@@ -1,22 +1,56 @@
 @import "tailwindcss";
 
+/* ── Colors sourced from constants/colors.ts (Colors.light / Colors.dark) ── */
 :root {
-  --background: #ffffff;
-  --foreground: #0a0f1e;
+  --background: #f8f9fc;   /* Colors.light.background */
+  --foreground: #000000;   /* Colors.light.text */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 
-  --color-primary: #208AEF;
-  --color-primary-light: #63b3ff;
-  --color-primary-dark: #1a6fcc;
-  --color-primary-darker: #1264b8;
-  --color-dark: #0a0f1e;
-  --color-dark-card: #0f1628;
+  /* Colors.light.primary / primaryLight / primaryDark */
+  --color-primary: #000000;
+  --color-primary-light: #1a1b20;
+  --color-primary-dark: #000000;
+  --color-primary-darker: #000000;
+
+  /* Colors.light.secondary */
+  --color-secondary: #46464b;
+  --color-secondary-light: #6e6e73;
+  --color-secondary-dark: #2c2c2e;
+
+  /* Colors.light.surface hierarchy */
+  --color-surface: #f8f9fc;
+  --color-surface-elevated: #ffffff;
+  --color-surface-container: #eceef1;
+  --color-surface-container-high: #e6e8eb;
+  --color-surface-container-highest: #dde1e6;
+  --color-card: #ffffff;
+
+  /* Colors.light.text */
+  --color-text: #000000;
+  --color-text-secondary: #46464b;
+  --color-text-muted: #6e6e73;
+  --color-text-inverse: #ffffff;
+
+  /* Colors.light.semantic */
+  --color-success: #2d6a4f;
+  --color-success-light: #d8f3dc;
+  --color-error: #ba1a1a;
+  --color-error-light: #ffdad6;
+
+  /* Colors.light.border */
+  --color-border: rgba(0,0,0,0.15);
+  --color-border-light: rgba(0,0,0,0.08);
+
+  /* Dark-section surfaces — Colors.dark.* */
+  --color-dark: #000000;           /* Colors.dark.background */
+  --color-dark-surface: #0a0a0a;   /* Colors.dark.surface */
+  --color-dark-card: #1c1c1e;      /* Colors.dark.card */
+  --color-dark-container: #1a1a1a; /* Colors.dark.surfaceContainerLowest */
 }
 
 body {
