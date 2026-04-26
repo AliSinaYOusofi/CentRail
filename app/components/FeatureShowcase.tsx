@@ -72,7 +72,8 @@ const cards = [
 export function FeatureShowcase() {
   return (
     <section
-      className="px-4 py-6 sm:px-6"
+      id="features"
+      className="px-4 py-6 sm:px-6 scroll-mt-20"
       style={{ backgroundColor: 'white' }}
     >
       <div

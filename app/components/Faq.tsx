@@ -6,12 +6,12 @@ import { FadeUp } from "./motion";
 
 const FAQS = [
   {
-    q: "How is my monthly \"Spent\" amount calculated?",
+    q: 'How is my monthly "Spent" amount calculated?',
     a: "It combines three sources: expenses you logged under any category this month, money sent in transactions, and recurring payments whose due date has already passed this month (prorated for daily and weekly frequencies).",
   },
   {
     q: "What happens when I go over my budget?",
-    a: "The progress bar turns red and the remaining balance shows a negative \"Over\" amount. No data is deleted — you can raise your budget at any time by tapping the budget card.",
+    a: 'The progress bar turns red and the remaining balance shows a negative "Over" amount. No data is deleted — you can raise your budget at any time by tapping the budget card.',
   },
   {
     q: "How do recurring payments work?",
@@ -23,7 +23,7 @@ const FAQS = [
   },
   {
     q: "How do I set or change my budget?",
-    a: "Tap the budget card on the Home screen. If no budget exists you will see a \"Set Monthly Budget\" prompt. Each budget is tied to a calendar month — changing it mid-month updates the current month only.",
+    a: 'Tap the budget card on the Home screen. If no budget exists you will see a "Set Monthly Budget" prompt. Each budget is tied to a calendar month — changing it mid-month updates the current month only.',
   },
   {
     q: "What is the difference between Expenses and Transactions?",
@@ -38,43 +38,56 @@ const FAQS = [
     a: "No. All data is stored in the cloud and tied to your account. Sign back in at any time to restore everything.",
   },
   {
-    q: "What does \"Delete Account\" do?",
+    q: 'What does "Delete Account" do?',
     a: "It permanently erases your account and all associated data — budgets, expenses, transactions, and recurrings. This cannot be undone. Export any data you need before proceeding.",
   },
 ] as const;
 
-function ChevronDown({ open }: { open: boolean }) {
+function PlusIcon({ open }: { open: boolean }) {
   return (
-    <motion.svg
-      viewBox="0 0 24 24"
-      className="h-5 w-5 shrink-0 text-slate-400"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      animate={{ rotate: open ? 180 : 0 }}
-      transition={{ duration: 0.22, ease: "easeInOut" }}
+    <motion.div
+      animate={{ rotate: open ? 45 : 0 }}
+      transition={{ duration: 0.22, ease: [0.4, 0, 0.2, 1] }}
+      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white"
     >
-      <path d="M6 9l6 6 6-6" />
-    </motion.svg>
+      <svg
+        viewBox="0 0 14 14"
+        className="h-3.5 w-3.5 text-slate-500"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.8}
+        strokeLinecap="round"
+      >
+        <path d="M7 2v10M2 7h10" />
+      </svg>
+    </motion.div>
   );
 }
 
-function FaqItem({ q, a }: { q: string; a: string }) {
+function FaqItem({ q, a, index }: { q: string; a: string; index: number }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="rounded-2xl bg-slate-100/80 overflow-hidden">
+    <motion.div
+      className="border-t border-slate-100 last:border-b"
+      initial={false}
+    >
       <button
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
+        className="group flex w-full items-start gap-5 py-7 text-left"
         aria-expanded={open}
       >
-        <span className="text-[15px] font-semibold text-slate-900 leading-snug">
+        {/* Index number */}
+        <span className="mt-1 shrink-0 font-mono text-[11px] font-medium tracking-wider text-slate-300 select-none">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+
+        {/* Question */}
+        <span className="flex-1 text-[17px] font-semibold leading-snug text-slate-900 transition-colors duration-150 group-hover:text-black sm:text-[19px]">
           {q}
         </span>
-        <ChevronDown open={open} />
+
+        <PlusIcon open={open} />
       </button>
 
       <AnimatePresence initial={false}>
@@ -84,36 +97,52 @@ function FaqItem({ q, a }: { q: string; a: string }) {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.24, ease: "easeInOut" }}
+            transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
             style={{ overflow: "hidden" }}
           >
-            <p className="px-6 pb-5 text-sm leading-relaxed text-slate-500">
+            <p className="pb-8 pl-[52px] pr-12 text-[15px] leading-relaxed text-slate-500 sm:text-base">
               {a}
             </p>
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </motion.div>
   );
 }
 
 export function FaqSection() {
   return (
-    <section className="bg-white py-20 sm:py-28">
-      <div className="mx-auto max-w-3xl px-5 sm:px-8">
-        <FadeUp className="mb-12 text-center">
-          <h2 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
-            Frequently asked questions
+    <section id="faq" className="bg-white py-24 sm:py-32 scroll-mt-20">
+      <div className="mx-auto max-w-4xl px-5 sm:px-8">
+
+        {/* Header */}
+        <FadeUp className="mb-16 sm:mb-20">
+          <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-slate-400">
+            FAQ
+          </p>
+          <h2 className="mt-4 text-5xl font-black tracking-tight text-slate-900 leading-[0.92] sm:text-6xl md:text-7xl">
+            Frequently<br />asked questions
           </h2>
+          <p className="mt-6 max-w-md text-base leading-relaxed text-slate-500">
+            Everything you need to know about CentRail. Can&apos;t find the answer?{" "}
+            <a
+              href="mailto:hello@centrail.app"
+              className="underline underline-offset-2 decoration-slate-300 hover:decoration-slate-500 transition-colors"
+            >
+              Reach out to our team.
+            </a>
+          </p>
         </FadeUp>
 
+        {/* Accordion */}
         <FadeUp>
-          <div className="flex flex-col gap-3">
-            {FAQS.map((item) => (
-              <FaqItem key={item.q} q={item.q} a={item.a} />
+          <div>
+            {FAQS.map((item, i) => (
+              <FaqItem key={item.q} q={item.q} a={item.a} index={i} />
             ))}
           </div>
         </FadeUp>
+
       </div>
     </section>
   );
