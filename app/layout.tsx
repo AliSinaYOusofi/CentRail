@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { Footer } from "./components/Footer";
 
 const geistSans = localFont({
   src: "../public/fonts/Geist/Geist-VariableFont_wght.ttf",
@@ -20,10 +21,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} antialiased`}
-      >
+      <body className={`${geistSans.variable} antialiased bg-black`}>
         {children}
+        <Footer />
       </body>
     </html>
   );

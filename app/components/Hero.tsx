@@ -1,3 +1,4 @@
+import React from "react";
 import Image from "next/image";
 import { Colors } from "@/constants/colors";
 import {
@@ -8,41 +9,90 @@ import {
   CTAButton,
 } from "./motion";
 
+function Pill({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`flex items-center gap-2 rounded-full px-4 py-2.5${className ? ` ${className}` : ""}`}
+      style={{
+        backgroundColor: "rgba(255, 255, 255, 0.68)",
+        backdropFilter: "blur(20px) saturate(180%)",
+        WebkitBackdropFilter: "blur(20px) saturate(180%)",
+        border: "1px solid rgba(255, 255, 255, 0.55)",
+        boxShadow: "0 4px 24px rgba(0,0,0,0.07), inset 0 1px 0 rgba(255,255,255,0.95)",
+      }}
+    >
+      <span style={{ color: "#f59e0b", fontSize: "11px" }}>✦</span>
+      <span className="whitespace-nowrap text-[13px] font-medium" style={{ color: "#0f172a" }}>
+        {children}
+      </span>
+    </div>
+  );
+}
+
 export function HeroSection() {
   return (
     <section className="relative min-h-screen overflow-hidden bg-white">
 
-      {/* Colorful split backdrop — sits behind phone bottom half */}
+      {/* Dashboard backdrop — dark stage for the phone */}
       <HeroFadeIn delay={0.6}>
         <div
           aria-hidden
-          className="pointer-events-none absolute bottom-0 left-40 right-40 top-[54%] overflow-hidden rounded-[28px] sm:left-40 sm:right-40"
+          className="pointer-events-none absolute bottom-0 left-60 right-60 top-[64%] overflow-hidden rounded-[28px] sm:left-40 sm:right-40"
+          style={{ backgroundColor: "#0d1117" }}
         >
-          {/* Left — muted steel blue */}
+          {/* Amber glow — top-left, spending warmth */}
           <div
-            className="absolute bottom-0 left-0 top-0 w-2/3"
-            style={{ backgroundColor: "#6e808f" }}
+            className="absolute -left-20 -top-20 h-80 w-80 rounded-full blur-[90px]"
+            style={{ backgroundColor: "#f59e0b", opacity: 0.22 }}
           />
-          {/* Right — muted olive green */}
+          {/* Emerald glow — top-right, growth/savings */}
           <div
-            className="absolute bottom-0 right-0 top-0 w-1/2"
-            style={{ backgroundColor: "#68775a" }}
+            className="absolute -right-16 -top-10 h-72 w-72 rounded-full blur-[80px]"
+            style={{ backgroundColor: "#10b981", opacity: 0.18 }}
           />
-          {/* Soft bloom accents */}
+          {/* Indigo glow — bottom-center, analytics depth */}
           <div
-            aria-hidden
-            className="absolute -left-10 top-10 h-48 w-48 rounded-full blur-[60px]"
-            style={{ backgroundColor: "#8ba0b0", opacity: 0.7 }}
+            className="absolute bottom-0 left-1/2 h-60 w-96 -translate-x-1/2 rounded-full blur-[80px]"
+            style={{ backgroundColor: "#6366f1", opacity: 0.16 }}
           />
+
+          {/* Abstract sparkline — upward trend at atmospheric opacity */}
+          <svg
+            className="absolute inset-0 h-full w-full"
+            viewBox="0 0 600 220"
+            preserveAspectRatio="none"
+            fill="none"
+          >
+            <path
+              d="M0,180 C80,165 140,140 200,115 S310,65 390,40 S520,14 600,8"
+              stroke="white"
+              strokeWidth="1.5"
+              opacity="0.07"
+              strokeLinecap="round"
+            />
+            <path
+              d="M0,200 C100,188 170,168 240,148 S360,108 440,82 S560,44 600,32"
+              stroke="white"
+              strokeWidth="1"
+              opacity="0.04"
+              strokeLinecap="round"
+            />
+          </svg>
+
+          {/* Dot grid — dashboard texture */}
           <div
-            aria-hidden
-            className="absolute -right-10 top-16 h-48 w-48 rounded-full blur-[60px]"
-            style={{ backgroundColor: "#7d9060", opacity: 0.7 }}
-          />
-          <div
-            aria-hidden
-            className="absolute bottom-0 left-1/4 h-32 w-64 rounded-full blur-[50px]"
-            style={{ backgroundColor: "#91a5b5", opacity: 0.5 }}
+            className="absolute inset-0"
+            style={{
+              backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.18) 1px, transparent 1px)",
+              backgroundSize: "28px 28px",
+              opacity: 0.35,
+            }}
           />
         </div>
       </HeroFadeIn>
@@ -125,19 +175,88 @@ export function HeroSection() {
           </div>
         </HeroFadeUp>
 
-        {/* iPhone 17 Pro mockup */}
-        <div className="mt-14 flex justify-center">
-          <FloatingPhone>
-            <Image
-              src="/images/iphone-17-mockup-1777109138377.png"
-              alt="CentRail app — home dashboard"
-              width={320}
-              height={652}
-              priority
-              className="w-65 drop-shadow-2xl sm:w-75"
-            />
-          </FloatingPhone>
+        {/* iPhone 17 Pro mockup + floating bubbles */}
+        <div className="relative mt-14 w-full">
+
+          {/* Phone — centered; bubbles anchor off its edges */}
+          <div className="relative mx-auto w-fit">
+
+            {/* Left — 3 pills: close / recessed / close; alternating rotation */}
+            <HeroFadeUp delay={0.42} className="absolute right-full top-8 mr-4 hidden lg:block">
+              <Pill className="-rotate-[2deg]">Where did my money go?</Pill>
+            </HeroFadeUp>
+            <HeroFadeUp delay={0.54} className="absolute right-full top-52 mr-11 hidden lg:block">
+              <Pill className="rotate-[1.5deg]">Am I on budget?</Pill>
+            </HeroFadeUp>
+            <HeroFadeUp delay={0.67} className="absolute right-full top-80 mr-5 hidden lg:block">
+              <Pill className="-rotate-[1deg]">Track what Alex owes me</Pill>
+            </HeroFadeUp>
+
+            {/* Right — 2 pills only; asymmetric weight keeps left dominant */}
+            <HeroFadeUp delay={0.48} className="absolute left-full top-24 ml-5 hidden lg:block">
+              <Pill className="rotate-[2.5deg]">Compare with last month</Pill>
+            </HeroFadeUp>
+            <HeroFadeUp delay={0.61} className="absolute left-full top-64 ml-9 hidden lg:block">
+              <Pill className="-rotate-[1.5deg]">How are my subscriptions?</Pill>
+            </HeroFadeUp>
+
+            <FloatingPhone>
+              <Image
+                src="/images/iphone-17-mockup-1777109138377.png"
+                alt="CentRail app — home dashboard"
+                width={320}
+                height={652}
+                priority
+                className="w-65 drop-shadow-2xl sm:w-75"
+              />
+            </FloatingPhone>
+          </div>
         </div>
+
+        {/* Summary card — sits on the colorful backdrop below the phone */}
+        <HeroFadeUp delay={0.85} className="mt-8 hidden pb-20 sm:block">
+          <div
+            className="rounded-3xl px-7 py-6 shadow-2xl"
+            style={{
+              backgroundColor: "white",
+              border: "1px solid rgba(0,0,0,0.09)",
+              width: 380,
+            }}
+          >
+            <div className="mb-5 flex items-center gap-2.5">
+              <span style={{ color: "#f59e0b", fontSize: "13px" }}>✦</span>
+              <span
+                className="text-base font-bold"
+                style={{ color: "#0a0a0a" }}
+              >
+                This month at a glance
+              </span>
+            </div>
+            <div className="space-y-3.5">
+              {(
+                [
+                  { dot: "#3b82f6", text: "Monthly spend down 12% vs last month" },
+                  { dot: "#10b981", text: "Budget on track for 4 of 5 categories" },
+                  { dot: "#f59e0b", text: "17 recurring subscriptions tracked" },
+                  { dot: "#8b5cf6", text: "Biggest mover: Food & Dining (+18%)" },
+                ] as const
+              ).map(({ dot, text }) => (
+                <div key={text} className="flex items-center gap-3">
+                  <div
+                    className="h-2 w-2 shrink-0 rounded-full"
+                    style={{ backgroundColor: dot }}
+                  />
+                  <p
+                    className="text-sm leading-snug"
+                    style={{ color: "#46464b" }}
+                  >
+                    {text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </HeroFadeUp>
       </div>
     </section>
   );

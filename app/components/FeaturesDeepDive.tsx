@@ -40,7 +40,7 @@ const bullets = [
 
 export function FeaturesDeepDive() {
   return (
-    <section className="overflow-visible bg-white px-4 pb-24 sm:px-6">
+    <section id="how-it-works" className="overflow-visible bg-white px-4 pb-24 sm:px-6 scroll-mt-20">
 
       {/* Headline — sits above the card on white */}
       <FadeUp className="pb-12 pt-20 text-center">

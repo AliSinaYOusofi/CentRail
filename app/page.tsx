@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { HeroSection } from "./components/Hero";
 import { FeatureShowcase } from "./components/FeatureShowcase";
 import { FeaturesDeepDive } from "./components/FeaturesDeepDive";
-import { FadeUp, ScaleUp } from "./components/motion";
+import { ProblemBar } from "./components/ProblemBar";
+import { ComparisonDeepDive } from "./components/ComparisonDeepDive";
 import { FaqSection } from "./components/Faq";
 
 export const metadata: Metadata = {
@@ -14,12 +15,16 @@ export const metadata: Metadata = {
 /* ─── Page ────────────────────────────────────────────────────────────── */
 
 export default function Page() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <main className="min-h-screen overflow-x-hidden">
+    <main
+      className="min-h-screen overflow-hidden bg-white"
+      style={{ borderBottomLeftRadius: "2.5rem", borderBottomRightRadius: "2.5rem" }}
+    >
       {/* ── Hero ────────────────────────────────────────────────────── */}
       <HeroSection />
+
+      {/* ── Problem Bar ─────────────────────────────────────────── */}
+      <ProblemBar />
 
       {/* ── Feature Showcase ────────────────────────────────────── */}
       <FeatureShowcase />
@@ -28,6 +33,9 @@ export default function Page() {
       <FeaturesDeepDive />
 
       
+
+      {/* ── Comparison Deep-Dive ────────────────────────────────────── */}
+      <ComparisonDeepDive />
 
       {/* ── FAQ ──────────────────────────────────────────────────────── */}
       <FaqSection />
