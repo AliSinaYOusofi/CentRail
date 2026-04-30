@@ -108,15 +108,12 @@ export function Footer() {
           ©{year} CentRail. All Rights Reserved.
         </p>
         <div className="flex items-center gap-5">
-          {["Privacy", "Terms"].map((label) => (
-            <a
-              key={label}
-              href="#"
-              className="text-[12px] text-white/35 hover:text-white/60 transition-colors duration-150"
-            >
-              {label}
-            </a>
-          ))}
+          <Link href="/privacy" className="text-[12px] text-white/35 hover:text-white/60 transition-colors duration-150">
+            Privacy
+          </Link>
+          <Link href="/terms" className="text-[12px] text-white/35 hover:text-white/60 transition-colors duration-150">
+            Terms
+          </Link>
         </div>
       </div>
 
