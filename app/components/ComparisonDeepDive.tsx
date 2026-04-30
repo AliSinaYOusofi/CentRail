@@ -1,5 +1,5 @@
 import { Colors } from "@/constants/colors";
-import { SlideLeft, SlideRight } from "./motion";
+import { FadeUp, SlideRight } from "./motion";
 import { CumulativeSpendChart, CategoryBreakdownChart } from "./ComparisonCharts";
 import { categoryData } from "./comparison-data";
 
@@ -206,58 +206,68 @@ export function ComparisonDeepDive() {
       >
         <div className="grid items-start gap-16 md:grid-cols-2 md:gap-12">
 
-          {/* Left — text */}
-          <SlideLeft className="md:sticky md:top-24">
-            <p
-              className="mb-4 text-xs font-semibold uppercase tracking-widest"
-              style={{ color: Colors.light.textMuted }}
-            >
-              Monthly comparison
-            </p>
-            <h2
-              className="text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl"
-              style={{ color: Colors.light.text }}
-            >
-              Not just totals.
-              <br />
-              <span style={{ color: Colors.light.textMuted }}>
-                Understand the shape.
-              </span>
-            </h2>
-            <p
-              className="mt-5 text-base leading-relaxed sm:text-lg"
-              style={{ color: Colors.light.textSecondary }}
-            >
-              Most apps tell you what you spent. CentRail shows you how your
-              spending changed — category by category, day by day, subscription
-              by subscription.
-            </p>
+          {/* Left — text, each piece animates in separately */}
+          <div className="md:sticky md:top-24">
+            <FadeUp delay={0}>
+              <p
+                className="mb-4 text-xs font-semibold uppercase tracking-widest"
+                style={{ color: Colors.light.textMuted }}
+              >
+                Monthly comparison
+              </p>
+            </FadeUp>
+
+            <FadeUp delay={0.1}>
+              <h2
+                className="text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl"
+                style={{ color: Colors.light.text }}
+              >
+                Not just totals.
+                <br />
+                <span style={{ color: Colors.light.textMuted }}>
+                  Understand the shape.
+                </span>
+              </h2>
+            </FadeUp>
+
+            <FadeUp delay={0.2}>
+              <p
+                className="mt-5 text-base leading-relaxed sm:text-lg"
+                style={{ color: Colors.light.textSecondary }}
+              >
+                Most apps tell you what you spent. CentRail shows you how your
+                spending changed — category by category, day by day, subscription
+                by subscription.
+              </p>
+            </FadeUp>
 
             <div className="mt-9 space-y-6">
-              {bullets.map((b) => (
-                <div key={b.title} className="flex items-start gap-4">
-                  <div
-                    className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: b.color }}
-                  />
-                  <div>
-                    <p
-                      className="text-[15px] font-semibold"
-                      style={{ color: Colors.light.text }}
-                    >
-                      {b.title}
-                    </p>
-                    <p
-                      className="mt-0.5 text-sm leading-relaxed"
-                      style={{ color: Colors.light.textMuted }}
-                    >
-                      {b.desc}
-                    </p>
+              {bullets.map((b, i) => (
+                <FadeUp key={b.title} delay={0.3 + i * 0.1}>
+                  <div className="flex items-start gap-4">
+                    <div
+                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                      style={{ backgroundColor: b.color }}
+                    />
+                    <div>
+                      <p
+                        className="text-[15px] font-semibold"
+                        style={{ color: Colors.light.text }}
+                      >
+                        {b.title}
+                      </p>
+                      <p
+                        className="mt-0.5 text-sm leading-relaxed"
+                        style={{ color: Colors.light.textMuted }}
+                      >
+                        {b.desc}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                </FadeUp>
               ))}
             </div>
-          </SlideLeft>
+          </div>
 
           {/* Right — live charts */}
           <SlideRight>

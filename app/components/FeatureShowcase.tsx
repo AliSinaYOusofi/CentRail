@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Colors } from "@/constants/colors";
-import { SlideLeft, SlideRight, StaggerGrid, StaggerItem, CTAButton } from "./motion";
+import { FadeUp, SlideRight, StaggerGrid, StaggerItem, CTAButton } from "./motion";
+import { RotatingScreenshot } from "./RotatingScreenshot";
 
 /* ── Bullet feature data ──────────────────────────────────────────────── */
 
@@ -53,6 +54,7 @@ const cards = [
     title: "Multi-currency, built in.",
     description:
       "Log expenses in 150+ currencies with live exchange rates. A built-in converter and home-screen currency carousel keep everything in sync.",
+    screenshot: "/images/currencies_list.png",
   },
   {
     icon: (
@@ -61,9 +63,10 @@ const cards = [
       </svg>
     ),
     iconColor: "#6366f1",
-    title: "Cloud sync, always on.",
+    title: "Cloud sync, on your terms.",
     description:
-      "Offline-first: all data lives in SQLite on your device. Automatic sync keeps every device up to date the moment you're back online.",
+      "Offline-first: all data lives on your device. Create an account and sync manually whenever you want — your data moves only when you say so.",
+    screenshot: "/images/sync_with_cloud.png",
   },
 ];
 
@@ -84,85 +87,87 @@ export function FeatureShowcase() {
         {/* ── Top: text left + phone right ── */}
         <div className="grid items-center gap-16 md:grid-cols-2 md:gap-12">
 
-          {/* Left — text */}
-          <SlideLeft>
-            <h2
-              className="text-4xl font-black leading-[1.1] tracking-tight sm:text-5xl"
-              style={{ color: Colors.light.text }}
-            >
-              The full loop of your finances — in one place.
-            </h2>
-            <p
-              className="mt-4 text-base leading-relaxed sm:text-lg"
-              style={{ color: Colors.light.textSecondary }}
-            >
-              A personal finance app built with React Native / Expo. It covers
-              logging expenses, watching trends, managing subscriptions, and
-              comparing months to understand behaviour changes over time. It also
-              handles the social side of money — tracking what people owe you and
-              what you owe them.
-            </p>
+          {/* Left — text, each piece animates in separately */}
+          <div>
+            <FadeUp delay={0}>
+              <h2
+                className="text-4xl font-black leading-[1.1] tracking-tight sm:text-5xl"
+                style={{ color: Colors.light.text }}
+              >
+                The full loop of your finances — in one place.
+              </h2>
+            </FadeUp>
 
-            {/* Bullet features */}
+            <FadeUp delay={0.1}>
+              <p
+                className="mt-4 text-base leading-relaxed sm:text-lg"
+                style={{ color: Colors.light.textSecondary }}
+              >
+                A personal finance app built with React Native / Expo. It covers
+                logging expenses, watching trends, managing subscriptions, and
+                comparing months to understand behaviour changes over time. It also
+                handles the social side of money — tracking what people owe you and
+                what you owe them.
+              </p>
+            </FadeUp>
+
+            {/* Bullet features — each bullet staggers in */}
             <div className="mt-8 space-y-5">
               {bullets.map((b, i) => (
-                <div key={i} className="flex items-start gap-4">
-                  {/* App-icon style */}
-                  <div
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl shadow-sm"
-                    style={{ backgroundColor: b.iconBg }}
-                  >
-                    {b.icon}
-                  </div>
-                  <div>
-                    <p
-                      className="text-[15px] font-semibold"
-                      style={{ color: Colors.light.text }}
+                <FadeUp key={i} delay={0.2 + i * 0.1}>
+                  <div className="flex items-start gap-4">
+                    <div
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl shadow-sm"
+                      style={{ backgroundColor: b.iconBg }}
                     >
-                      {b.title}
-                    </p>
-                    <p
-                      className="mt-0.5 text-sm leading-relaxed"
-                      style={{ color: Colors.light.textMuted }}
-                    >
-                      {b.description}
-                    </p>
+                      {b.icon}
+                    </div>
+                    <div>
+                      <p
+                        className="text-[15px] font-semibold"
+                        style={{ color: Colors.light.text }}
+                      >
+                        {b.title}
+                      </p>
+                      <p
+                        className="mt-0.5 text-sm leading-relaxed"
+                        style={{ color: Colors.light.textMuted }}
+                      >
+                        {b.description}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                </FadeUp>
               ))}
             </div>
 
             {/* CTA */}
-            <div className="mt-10">
-              <CTAButton
-                href="#"
-                className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-md"
-                style={{
-                  backgroundColor: Colors.light.primary,
-                  boxShadow: "0 6px 20px rgba(0,0,0,0.15)",
-                }}
-              >
-                Get the app
-                <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="currentColor">
-                  <path
-                    fillRule="evenodd"
-                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-              </CTAButton>
-            </div>
-          </SlideLeft>
+            <FadeUp delay={0.55}>
+              <div className="mt-10">
+                <CTAButton
+                  href="#"
+                  className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-md"
+                  style={{
+                    backgroundColor: Colors.light.primary,
+                    boxShadow: "0 6px 20px rgba(0,0,0,0.15)",
+                  }}
+                >
+                  Get the app
+                  <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="currentColor">
+                    <path
+                      fillRule="evenodd"
+                      d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </CTAButton>
+              </div>
+            </FadeUp>
+          </div>
 
-          {/* Right — phone screenshot */}
-          <SlideRight className="flex justify-center md:justify-end">
-            <Image
-              src="/images/iphone-17-mockup-1777109138377.png"
-              alt="CentRail app — home dashboard"
-              width={320}
-              height={652}
-              className="w-60 drop-shadow-2xl sm:w-72"
-            />
+          {/* Right — rotating screenshot stack */}
+          <SlideRight>
+            <RotatingScreenshot />
           </SlideRight>
         </div>
 
@@ -171,9 +176,9 @@ export function FeatureShowcase() {
           {cards.map((c) => (
             <StaggerItem key={c.title}>
               <div
-                className="rounded-3xl p-7 shadow-sm"
+                className="rounded-3xl p-7"
                 style={{
-                  backgroundColor: Colors.light.surfaceContainerLowest,
+                  // backgroundColor: Colors.light.surfaceContainerLowest,
                   border: `1px solid ${Colors.light.borderLight}`,
                 }}
               >
@@ -201,6 +206,18 @@ export function FeatureShowcase() {
                 >
                   {c.description}
                 </p>
+
+                {/* {c.screenshot && (
+                  <div className="mt-5 flex w-full justify-center overflow-hidden rounded-2xl">
+                    <Image
+                      src={c.screenshot}
+                      alt={c.title}
+                      width={300}
+                      height={100}
+                      className="w-1/2 object-cover"
+                    />
+                  </div>
+                )} */}
               </div>
             </StaggerItem>
           ))}

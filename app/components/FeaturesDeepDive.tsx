@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Colors } from "@/constants/colors";
-import { FadeUp, SlideLeft, SlideRight, CTAButton } from "./motion";
+import { FadeUp, SlideRight, CTAButton } from "./motion";
 
 const bullets = [
   {
@@ -12,7 +12,7 @@ const bullets = [
     ),
     title: "Instant expense logging",
     description:
-      "Tap a category, enter an amount — done in seconds. CentRail categorizes it the moment it's saved.",
+      "Pick a category, enter an amount — logged in seconds. Every expense goes exactly where you put it.",
   },
   {
     iconBg: "#111111",
@@ -56,107 +56,124 @@ export function FeaturesDeepDive() {
 
       {/* Card */}
       <div
-        className="relative mx-auto max-w-6xl overflow-visible rounded-3xl"
+        className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl"
         style={{ backgroundColor: Colors.light.glassBackground }}
       >
-        <div className="grid items-end md:grid-cols-2">
+        <div className="grid items-end md:grid-cols-2 md:min-h-130">
 
-          {/* Left — text content */}
-          <SlideLeft className="p-8 sm:p-12 md:p-14">
-            <h3
-              className="text-xl font-bold leading-snug sm:text-2xl"
-              style={{ color: Colors.light.text }}
-            >
-              Become the most aware person in the room
-            </h3>
-            <p
-              className="mt-3 text-sm leading-relaxed sm:text-base"
-              style={{ color: Colors.light.textSecondary }}
-            >
-              Every expense categorized, every trend surfaced, every subscription
-              tracked — all in one app that gets smarter the more you use it.
-            </p>
+          {/* Left — text content, each piece animates in separately */}
+          <div className="p-8 sm:p-12 md:p-14">
+            <FadeUp delay={0}>
+              <h3
+                className="text-xl font-bold leading-snug sm:text-2xl"
+                style={{ color: Colors.light.text }}
+              >
+                Become the most aware person in the room
+              </h3>
+            </FadeUp>
+
+            <FadeUp delay={0.1}>
+              <p
+                className="mt-3 text-sm leading-relaxed sm:text-base"
+                style={{ color: Colors.light.textSecondary }}
+              >
+                Every expense logged your way, every trend surfaced, every subscription
+                tracked — all in one app that gives you the full picture.
+              </p>
+            </FadeUp>
 
             {/* Bullets */}
             <div className="mt-8 space-y-6">
               {bullets.map((b, i) => (
-                <div key={i} className="flex items-start gap-4">
-                  <div
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-sm"
-                    style={{ background: b.iconBg }}
-                  >
-                    {b.icon}
-                  </div>
-                  <div>
-                    <p
-                      className="text-[15px] font-semibold"
-                      style={{ color: Colors.light.text }}
+                <FadeUp key={i} delay={0.2 + i * 0.1}>
+                  <div className="flex items-start gap-4">
+                    <div
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-sm"
+                      style={{ background: b.iconBg }}
                     >
-                      {b.title}
-                    </p>
-                    <p
-                      className="mt-0.5 text-sm leading-relaxed"
-                      style={{ color: Colors.light.textMuted }}
-                    >
-                      {b.description}
-                    </p>
+                      {b.icon}
+                    </div>
+                    <div>
+                      <p
+                        className="text-[15px] font-semibold"
+                        style={{ color: Colors.light.text }}
+                      >
+                        {b.title}
+                      </p>
+                      <p
+                        className="mt-0.5 text-sm leading-relaxed"
+                        style={{ color: Colors.light.textMuted }}
+                      >
+                        {b.description}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                </FadeUp>
               ))}
             </div>
 
             {/* CTA */}
-            <div className="mt-10">
-              <CTAButton
-                href="#"
-                className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white"
-                style={{
-                  backgroundColor: Colors.light.primary,
-                  boxShadow: "0 6px 20px rgba(0,0,0,0.15)",
-                }}
-              >
-                Get the app
-                <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="currentColor">
-                  <path
-                    fillRule="evenodd"
-                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-              </CTAButton>
-            </div>
-          </SlideLeft>
+            <FadeUp delay={0.55}>
+              <div className="mt-10">
+                <CTAButton
+                  href="#"
+                  className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white"
+                  style={{
+                    backgroundColor: Colors.light.primary,
+                    boxShadow: "0 6px 20px rgba(0,0,0,0.15)",
+                  }}
+                >
+                  Get the app
+                  <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="currentColor">
+                    <path
+                      fillRule="evenodd"
+                      d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </CTAButton>
+              </div>
+            </FadeUp>
+          </div>
 
-          {/* Right — two phones, overflow the card top */}
-          <SlideRight className="relative flex items-end justify-center overflow-visible md:justify-end">
-            {/* Back phone — rotated, peeking from behind */}
+          {/* Right — two phones */}
+          <SlideRight className="relative h-full w-full  overflow-hidden">
+            {/* Back phone — monthly comparison */}
             <div
-              className="absolute bottom-0 right-0 z-10 origin-bottom-right"
+              className="absolute z-10"
               style={{
-                transform: "rotate(10deg) translateX(18%) translateY(4%)",
+                bottom: "20%",
+                right: "-48%",
+                transform: "rotate(-38deg)",
+                transformOrigin: "bottom center",
               }}
             >
               <Image
-                src="/images/iphone-17-mockup-1777109138377.png"
+                src="/images/monthly_comparison.png"
                 alt=""
                 aria-hidden
-                width={280}
-                height={571}
-                className="w-52 opacity-80 drop-shadow-xl sm:w-60"
+                width={340}
+                height={694}
+                className="w-72 opacity-75 rounded-[2.5rem]"
               />
             </div>
 
-            {/* Front phone — upright, pops out above card */}
+            {/* Front phone — home dashboard */}
             <div
-              className="relative z-20"
-              style={{ marginTop: "-80px", marginBottom: "0px", marginRight: "14%" }}
+              className="absolute z-20"
+              style={{
+                bottom: "-10%",
+                right: "20%",
+                transform: "rotate(-20deg)",
+                transformOrigin: "bottom center",
+              }}
             >
               <Image
-                src="/images/iphone-17-mockup-1777109138377.png"
+                src="/images/home_page_dark.png"
                 alt="CentRail app dashboard"
-                width={300}
-                height={612}
-                className="w-56 drop-shadow-2xl sm:w-64"
+                width={380}
+                height={776}
+                className="w-80 rounded-[2.5rem]"
               />
             </div>
           </SlideRight>

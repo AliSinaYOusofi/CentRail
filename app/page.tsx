@@ -5,11 +5,12 @@ import { FeaturesDeepDive } from "./components/FeaturesDeepDive";
 import { ProblemBar } from "./components/ProblemBar";
 import { ComparisonDeepDive } from "./components/ComparisonDeepDive";
 import { FaqSection } from "./components/Faq";
+import { FinalCTA } from "./components/FinalCTA";
 
 export const metadata: Metadata = {
   title: "CentRail – Track every cent, every route.",
   description:
-    "CentRail is a mobile-first expense tracker that auto-categorizes your spending, tracks every customer transaction, and gives you clear insights into where your money really goes.",
+    "CentRail is a mobile-first expense tracker that lets you log and categorize every expense, track customer transactions, and get clear insights into where your money really goes.",
 };
 
 /* ─── Page ────────────────────────────────────────────────────────────── */
@@ -40,8 +41,8 @@ export default function Page() {
       {/* ── FAQ ──────────────────────────────────────────────────────── */}
       <FaqSection />
 
-      {/* ── CTA banner ──────────────────────────────────────────────── */}
-      
+      {/* ── Final CTA ───────────────────────────────────────────────── */}
+      <FinalCTA />
     </main>
   );
 }
