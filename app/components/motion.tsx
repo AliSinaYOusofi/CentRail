@@ -202,17 +202,6 @@ export function FloatingPhone({ children, className }: Omit<AnimProps, "delay">)
     <motion.div
       initial={{ opacity: 0, x: 60, y: 10 }}
       animate={{ opacity: 1, x: 0, y: [0, -8, 0] }}
-      transition={{
-        opacity: { ...smooth, delay: 0.3 },
-        x: { ...smooth, delay: 0.3 },
-        y: {
-          delay: 1.2,
-          duration: 4,
-          repeat: Infinity,
-          repeatType: "loop",
-          ease: "easeInOut",
-        },
-      }}
       className={className}
     >
       {children}
@@ -243,6 +232,7 @@ const NAV_LINKS = [
   { label: "How it works", id: "how-it-works" },
   { label: "Compare",      id: "compare"      },
   { label: "FAQ",          id: "faq"          },
+  { label: "Download",     id: "download"     },
 ];
 
 function scrollToSection(id: string) {

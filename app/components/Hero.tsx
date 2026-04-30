@@ -3,7 +3,6 @@ import Image from "next/image";
 import { Colors } from "@/constants/colors";
 import {
   HeroFadeUp,
-  HeroFadeIn,
   FloatingPhone,
   ScrollNavbar,
   CTAButton,
@@ -37,65 +36,7 @@ function Pill({
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-white">
-
-      {/* Dashboard backdrop — dark stage for the phone */}
-      <HeroFadeIn delay={0.6}>
-        <div
-          aria-hidden
-          className="pointer-events-none absolute bottom-0 left-60 right-60 top-[64%] overflow-hidden rounded-[28px] sm:left-40 sm:right-40"
-          style={{ backgroundColor: "#0d1117" }}
-        >
-          {/* Amber glow — top-left, spending warmth */}
-          <div
-            className="absolute -left-20 -top-20 h-80 w-80 rounded-full blur-[90px]"
-            style={{ backgroundColor: "#f59e0b", opacity: 0.22 }}
-          />
-          {/* Emerald glow — top-right, growth/savings */}
-          <div
-            className="absolute -right-16 -top-10 h-72 w-72 rounded-full blur-[80px]"
-            style={{ backgroundColor: "#10b981", opacity: 0.18 }}
-          />
-          {/* Indigo glow — bottom-center, analytics depth */}
-          <div
-            className="absolute bottom-0 left-1/2 h-60 w-96 -translate-x-1/2 rounded-full blur-[80px]"
-            style={{ backgroundColor: "#6366f1", opacity: 0.16 }}
-          />
-
-          {/* Abstract sparkline — upward trend at atmospheric opacity */}
-          <svg
-            className="absolute inset-0 h-full w-full"
-            viewBox="0 0 600 220"
-            preserveAspectRatio="none"
-            fill="none"
-          >
-            <path
-              d="M0,180 C80,165 140,140 200,115 S310,65 390,40 S520,14 600,8"
-              stroke="white"
-              strokeWidth="1.5"
-              opacity="0.07"
-              strokeLinecap="round"
-            />
-            <path
-              d="M0,200 C100,188 170,168 240,148 S360,108 440,82 S560,44 600,32"
-              stroke="white"
-              strokeWidth="1"
-              opacity="0.04"
-              strokeLinecap="round"
-            />
-          </svg>
-
-          {/* Dot grid — dashboard texture */}
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.18) 1px, transparent 1px)",
-              backgroundSize: "28px 28px",
-              opacity: 0.35,
-            }}
-          />
-        </div>
-      </HeroFadeIn>
+    <section id="hero" className="relative min-h-screen overflow-hidden bg-white">
 
       {/* Scroll-aware navbar */}
       <ScrollNavbar />
@@ -131,7 +72,7 @@ export function HeroSection() {
             className="mt-5 max-w-md text-base leading-relaxed sm:text-lg"
             style={{ color: Colors.light.textSecondary }}
           >
-            CentRail auto-categorizes every expense and gives you honest
+            In CentRail you can categorize every expense and gives you honest
             insights into where your money really goes.
           </p>
         </HeroFadeUp>
@@ -162,7 +103,7 @@ export function HeroSection() {
             </CTAButton>
 
             {/* Waitlist */}
-            <CTAButton
+            {/* <CTAButton
               href="#"
               className="inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold"
               style={{
@@ -171,7 +112,7 @@ export function HeroSection() {
               }}
             >
               Join the waitlist
-            </CTAButton>
+            </CTAButton> */}
           </div>
         </HeroFadeUp>
 
@@ -213,50 +154,6 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Summary card — sits on the colorful backdrop below the phone */}
-        <HeroFadeUp delay={0.85} className="mt-8 hidden pb-20 sm:block">
-          <div
-            className="rounded-3xl px-7 py-6 shadow-2xl"
-            style={{
-              backgroundColor: "white",
-              border: "1px solid rgba(0,0,0,0.09)",
-              width: 380,
-            }}
-          >
-            <div className="mb-5 flex items-center gap-2.5">
-              <span style={{ color: "#f59e0b", fontSize: "13px" }}>✦</span>
-              <span
-                className="text-base font-bold"
-                style={{ color: "#0a0a0a" }}
-              >
-                This month at a glance
-              </span>
-            </div>
-            <div className="space-y-3.5">
-              {(
-                [
-                  { dot: "#3b82f6", text: "Monthly spend down 12% vs last month" },
-                  { dot: "#10b981", text: "Budget on track for 4 of 5 categories" },
-                  { dot: "#f59e0b", text: "17 recurring subscriptions tracked" },
-                  { dot: "#8b5cf6", text: "Biggest mover: Food & Dining (+18%)" },
-                ] as const
-              ).map(({ dot, text }) => (
-                <div key={text} className="flex items-center gap-3">
-                  <div
-                    className="h-2 w-2 shrink-0 rounded-full"
-                    style={{ backgroundColor: dot }}
-                  />
-                  <p
-                    className="text-sm leading-snug"
-                    style={{ color: "#46464b" }}
-                  >
-                    {text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </HeroFadeUp>
       </div>
     </section>
   );

@@ -100,7 +100,7 @@ function FaqItem({ q, a, index }: { q: string; a: string; index: number }) {
             transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
             style={{ overflow: "hidden" }}
           >
-            <p className="pb-8 pl-[52px] pr-12 text-[15px] leading-relaxed text-slate-500 sm:text-base">
+            <p className="pb-8 pl-13 pr-12 text-[15px] leading-relaxed text-slate-500 sm:text-base">
               {a}
             </p>
           </motion.div>
@@ -134,14 +134,14 @@ export function FaqSection() {
           </p>
         </FadeUp>
 
-        {/* Accordion */}
-        <FadeUp>
-          <div>
-            {FAQS.map((item, i) => (
-              <FaqItem key={item.q} q={item.q} a={item.a} index={i} />
-            ))}
-          </div>
-        </FadeUp>
+        {/* Accordion — each item animates in individually */}
+        <div>
+          {FAQS.map((item, i) => (
+            <FadeUp key={item.q} delay={i * 0.06}>
+              <FaqItem q={item.q} a={item.a} index={i} />
+            </FadeUp>
+          ))}
+        </div>
 
       </div>
     </section>

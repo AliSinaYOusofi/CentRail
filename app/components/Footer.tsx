@@ -53,9 +53,9 @@ export function Footer() {
           </div>
 
           <p className="mt-5 text-sm leading-relaxed text-white/40">
-            Track every cent, every route. CentRail auto-categorizes your
-            spending, tracks customer transactions, and gives you clear insights
-            into where your money really goes.
+            Track every cent, every route. Log and categorize every expense,
+            track customer transactions, and see exactly where your money
+            really goes.
           </p>
 
           <div className="mt-6">
