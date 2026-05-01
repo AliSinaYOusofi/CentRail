@@ -24,87 +24,74 @@ export default function PrivacyPage() {
 
       {/* Content */}
       <article className="mx-auto max-w-3xl px-5 py-12 pb-24 text-slate-700">
-        <h1 className="mb-8 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+        <h1 className="mb-2 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
           Privacy Policy
         </h1>
+        <p className="mb-8 text-sm text-slate-400">Effective as of 2026-04-30</p>
 
         <p className="mb-6 leading-relaxed">
-          This privacy policy applies to the Centrail app (hereby referred to as "Application") for mobile devices that was created by Habibullah Yousofi (hereby referred to as "Service Provider") as a Free service. This service is intended for use "AS IS".
+          This privacy policy applies to the CentRail app (hereby referred to as "Application") for mobile devices, created by Habibullah Yousofi (hereby referred to as "Service Provider") as a free service.
         </p>
 
-        <Section title="Information Collection and Use">
-          <p>The Application collects information when you download and use it. This information may include:</p>
+        <Section title="What We Collect">
+          <p>The Application collects only the information you actively provide:</p>
           <ul>
-            <li>Your device's Internet Protocol address (e.g. IP address)</li>
-            <li>The pages of the Application that you visit, the time and date of your visit, the time spent on those pages</li>
-            <li>The time spent on the Application</li>
-            <li>The operating system you use on your mobile device</li>
+            <li><strong>Contact information</strong> — name, phone number, and email address (used to create and manage your account)</li>
+            <li><strong>Financial entries</strong> — expenses, budgets, recurring payments, and transaction records that you enter manually</li>
           </ul>
-          <p>The Application does not gather precise information about the location of your mobile device.</p>
-          <p>The Application does not use Artificial Intelligence (AI) technologies to process your data or provide features.</p>
-          <p>The Service Provider may use the information you provided to contact you from time to time to provide you with important information, required notices and marketing promotions.</p>
-          <p>For a better experience, while using the Application, the Service Provider may require you to provide us with certain personally identifiable information, including but not limited to Email. The information that the Service Provider request will be retained by them and used as described in this privacy policy.</p>
+          <p>We do <strong>not</strong> collect your location, device identifiers, browsing behaviour, or any other passive data.</p>
         </Section>
 
-        <Section title="Third Party Access">
-          <p>Only aggregated, anonymized data is periodically transmitted to external services to aid the Service Provider in improving the Application and their service. The Service Provider may share your information with third parties in the ways that are described in this privacy statement.</p>
-          <p>Please note that the Application utilizes third-party services that have their own Privacy Policy about handling data. Below are the links to the Privacy Policy of the third-party service providers used by the Application:</p>
+        <Section title="How We Use Your Data">
+          <p>Your data is used exclusively to provide the Application's core functionality:</p>
           <ul>
-            <li>
-              <a href="https://expo.io/privacy" target="_blank" rel="noopener noreferrer">Expo</a>
-            </li>
+            <li>Storing and syncing your financial entries across your devices when you choose to sync</li>
+            <li>Associating your data with your account so you can recover it if needed</li>
           </ul>
-          <p>The Service Provider may disclose User Provided and Automatically Collected Information:</p>
-          <ul>
-            <li>as required by law, such as to comply with a subpoena, or similar legal process;</li>
-            <li>when they believe in good faith that disclosure is necessary to protect their rights, protect your safety or the safety of others, investigate fraud, or respond to a government request;</li>
-            <li>with their trusted services providers who work on their behalf, do not have an independent use of the information we disclose to them, and have agreed to adhere to the rules set forth in this privacy statement.</li>
-          </ul>
+          <p>We do <strong>not</strong> use your data for advertising, analytics, profiling, or any purpose beyond operating the Application.</p>
         </Section>
 
-        <Section title="Opt-Out Rights">
-          <p>You can stop all collection of information by the Application easily by uninstalling it. You may use the standard uninstall processes as may be available as part of your mobile device or via the mobile application marketplace or network.</p>
+        <Section title="No Tracking. No Ads.">
+          <p>CentRail does not track you. There are no advertising SDKs, no behavioural analytics, and no third-party data brokers involved. Your financial data is yours — we have no interest in monetising it.</p>
         </Section>
 
-        <Section title="Data Retention Policy">
-          <p>The Service Provider will retain User Provided data for as long as you use the Application and for a reasonable time thereafter. If you'd like them to delete User Provided Data that you have provided via the Application, please contact them at{" "}
-            <a href="mailto:senayousofiali@gmail.com">senayousofiali@gmail.com</a>{" "}
-            and they will respond in a reasonable time.
-          </p>
+        <Section title="Third-Party Sharing">
+          <p>We do <strong>not</strong> sell, rent, or share your personal information with third parties for their own purposes.</p>
+          <p>The Application uses Expo as a development platform. Expo may process minimal technical data (such as crash reports) under its own privacy policy: <a href="https://expo.io/privacy" target="_blank" rel="noopener noreferrer">expo.io/privacy</a>.</p>
+          <p>We may disclose information only if required by law (e.g. a valid legal order), and solely to the extent required.</p>
+        </Section>
+
+        <Section title="Data Storage & Security">
+          <p>Your data is stored on your device first. If you create an account and choose to sync, your data is stored securely on our servers and tied to your account. We apply appropriate technical and organisational safeguards to protect it.</p>
+          <p>You can request deletion of all your account data at any time by contacting us at <a href="mailto:hello@centrail.app">hello@centrail.app</a>. We will action your request promptly.</p>
+        </Section>
+
+        <Section title="Data Retention">
+          <p>We retain your data for as long as your account is active. If you delete your account, all associated data is permanently removed from our servers.</p>
         </Section>
 
         <Section title="Children">
-          <p>The Service Provider does not use the Application to knowingly solicit data from or market to children under the age of 13.</p>
-          <p>The Application does not address anyone under the age of 13. The Service Provider does not knowingly collect personally identifiable information from children under 13 years of age. In the case the Service Provider discover that a child under 13 has provided personal information, the Service Provider will immediately delete this from their servers. If you are a parent or guardian and you are aware that your child has provided us with personal information, please contact the Service Provider (<a href="mailto:senayousofiali@gmail.com">senayousofiali@gmail.com</a>) so that they will be able to take the necessary actions.</p>
+          <p>The Application is not directed at children under 13. We do not knowingly collect information from anyone under 13. If you believe a child has provided us with personal data, please contact us and we will delete it immediately.</p>
         </Section>
 
-        <Section title="Security">
-          <p>The Service Provider is concerned about safeguarding the confidentiality of your information. The Service Provider provides physical, electronic, and procedural safeguards to protect information the Service Provider processes and maintains.</p>
-        </Section>
-
-        <Section title="Changes">
-          <p>This Privacy Policy may be updated from time to time for any reason. The Service Provider will notify you of any changes to the Privacy Policy by updating this page with the new Privacy Policy. You are advised to consult this Privacy Policy regularly for any changes, as continued use is deemed approval of all changes.</p>
-          <p>This privacy policy is effective as of 2026-04-30.</p>
-        </Section>
-
-        <Section title="Your Consent">
-          <p>By using the Application, you are consenting to the processing of your information as set forth in this Privacy Policy now and as amended by us.</p>
+        <Section title="Changes to This Policy">
+          <p>We may update this policy from time to time. Any changes will be posted on this page with an updated effective date. Continued use of the Application after changes constitutes acceptance of the updated policy.</p>
         </Section>
 
         <Section title="Contact Us">
-          <p>If you have any questions regarding privacy while using the Application, or have questions about the practices, please contact the Service Provider via email at{" "}
-            <a href="mailto:senayousofiali@gmail.com">senayousofiali@gmail.com</a>.
+          <p>Questions about this privacy policy? Reach us at{" "}
+            <a href="mailto:hello@centrail.app">hello@centrail.app</a>.
           </p>
         </Section>
-
       </article>
 
       <style>{`
-        article p   { margin-bottom: 1rem; line-height: 1.75; }
-        article ul  { margin: 0.75rem 0 1rem 1.5rem; list-style: disc; }
-        article li  { margin-bottom: 0.4rem; line-height: 1.7; }
-        article a   { color: #2563eb; text-decoration: underline; text-underline-offset: 3px; }
-        article a:hover { color: #1d4ed8; }
+        article p        { margin-bottom: 1rem; line-height: 1.75; }
+        article ul       { margin: 0.75rem 0 1rem 1.5rem; list-style: disc; }
+        article li       { margin-bottom: 0.4rem; line-height: 1.7; }
+        article strong   { color: #0f172a; }
+        article a        { color: #2563eb; text-decoration: underline; text-underline-offset: 3px; }
+        article a:hover  { color: #1d4ed8; }
       `}</style>
     </div>
   );
