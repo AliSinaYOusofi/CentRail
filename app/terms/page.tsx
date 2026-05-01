@@ -69,7 +69,7 @@ export default function TermsPage() {
 
         <Section title="Contact Us">
           <p>If you have any questions or suggestions about the Terms and Conditions, please do not hesitate to contact the Service Provider at{" "}
-            <a href="mailto:senayousofiali@gmail.com">senayousofiali@gmail.com</a>.
+            <a href="mailto:hello@centrail.app">hello@centrail.app</a>.
           </p>
         </Section>
       </article>

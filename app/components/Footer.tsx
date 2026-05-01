@@ -23,7 +23,7 @@ export function Footer() {
           style={{ fontSize: "clamp(3.5rem, 17vw, 18rem)", letterSpacing: "-0.04em" }}
         >
           {/* "Cent" — solid fill */}
-          <span className="text-white">Cent</span>
+          <span className="text-white font-semibold">Cent</span>
           {/* "Rail" — outline only */}
           <span
             className="text-transparent"
