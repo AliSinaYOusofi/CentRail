@@ -84,7 +84,7 @@ export function FinalCTA() {
               <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
                 {/* App Store — primary */}
                 <CTAButton
-                  href="#"
+                  href="https://apps.apple.com/app/centrail/id6760421151"
                   className="inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-semibold text-black shadow-lg"
                   style={{
                     backgroundColor: "#ffffff",

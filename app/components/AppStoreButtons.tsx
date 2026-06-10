@@ -19,7 +19,7 @@ export function AppStoreButtons({ className = "", useMotion = true }: Props) {
     <div className={`flex flex-col sm:flex-row gap-3 items-start ${className}`}>
       <AppStoreButton
         {...appStoreProps}
-        href="#"
+        href="https://apps.apple.com/app/centrail/id6760421151"
         className="flex items-center gap-3 px-5 py-3.5 bg-black text-white font-semibold hover:bg-slate-800 transition-colors border border-slate-700 rounded-xl"
       >
         <svg className="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 384 512">
