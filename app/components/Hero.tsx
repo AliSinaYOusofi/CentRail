@@ -82,7 +82,7 @@ export function HeroSection() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             {/* App Store */}
             <CTAButton
-              href="#"
+              href="https://apps.apple.com/app/centrail/id6760421151"
               className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-lg"
               style={{
                 backgroundColor: Colors.light.primary,

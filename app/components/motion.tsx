@@ -401,7 +401,7 @@ export function ScrollNavbar() {
           <div className="flex items-center gap-2">
             {/* CTA — always visible */}
             <motion.a
-              href="#"
+              href="https://apps.apple.com/app/centrail/id6760421151"
               animate={
                 scrolled
                   ? { background: "#0f172a", color: "#ffffff" }
@@ -476,7 +476,7 @@ export function ScrollNavbar() {
                 })}
                 <div className="mt-2 border-t border-black/5 pt-3">
                   <a
-                    href="#"
+                    href="https://apps.apple.com/app/centrail/id6760421151"
                     onClick={() => setMenuOpen(false)}
                     className="flex w-full items-center justify-center rounded-xl py-3 text-sm font-semibold text-white"
                     style={{ background: "#0f172a" }}
