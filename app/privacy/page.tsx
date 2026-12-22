@@ -1,107 +1,60 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Policy } from "../components/Policy";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — CentRail",
-  description: "Privacy policy for the CentRail app.",
+  title: "Privacy Policy",
+  description: "How CentRail handles local records, optional cloud sync, lifetime purchases and account deletion.",
 };
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-white">
-      {/* Back link */}
-      <div className="mx-auto max-w-3xl px-5 pt-10">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-slate-700 transition-colors"
-        >
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
-            <path d="M10 3L5 8l5 5" />
-          </svg>
-          Back to CentRail
-        </Link>
-      </div>
+    <Policy title="Privacy Policy">
+      <p>CentRail is a personal finance app for iPhone from Habibullah Yousofi. You can keep financial records locally as a guest, or create an account. CentRail is free to download and offers an optional, one-time Pro purchase starting in version 1.0.8.</p>
 
-      {/* Content */}
-      <article className="mx-auto max-w-3xl px-5 py-12 pb-24 text-slate-700">
-        <h1 className="mb-2 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
-          Privacy Policy
-        </h1>
-        <p className="mb-8 text-sm text-slate-400">Effective as of 2026-04-30</p>
+      <section>
+        <h2>Records on your device</h2>
+        <p>CentRail saves budgets, categories, expenses, recurring payments, currencies, dates, notes and contact balances locally. It uses them to calculate totals, display your history and show upcoming bills. You don’t need to provide bank credentials.</p>
+        <p>Guest financial records stay on your device unless you share or transfer them. Signing out of a profile keeps its local data on the device. Removing the app can erase records you haven’t backed up.</p>
+      </section>
 
-        <p className="mb-6 leading-relaxed">
-          This privacy policy applies to the CentRail app (hereby referred to as "Application") for mobile devices, created by Habibullah Yousofi (hereby referred to as "Service Provider") as a free service.
-        </p>
+      <section>
+        <h2>Accounts and optional cloud backup</h2>
+        <p>We use <a href="https://supabase.com/privacy">Supabase</a> for account access, password recovery and cloud storage. Depending on your sign-in method, this can involve your account ID, email, authentication information and the name you choose to share with Sign in with Apple.</p>
+        <p>When you sync, records associated with your signed-in profile, including contact details and notes you’ve saved, can be sent to Supabase to back them up and restore them across devices. Starting in 1.0.8, new uploads require a signed-in profile with its own lifetime purchase. Existing backups can still be recovered without Pro.</p>
+      </section>
 
-        <Section title="What We Collect">
-          <p>The Application collects only the information you actively provide:</p>
-          <ul>
-            <li><strong>Contact information</strong> — name, phone number, and email address (used to create and manage your account)</li>
-            <li><strong>Financial entries</strong> — expenses, budgets, recurring payments, and transaction records that you enter manually</li>
-          </ul>
-          <p>We do <strong>not</strong> collect your location, device identifiers, browsing behaviour, or any other passive data.</p>
-        </Section>
+      <section>
+        <h2>Purchases and RevenueCat</h2>
+        <p>Apple processes App Store payments. CentRail does not receive your full payment card details. We use <a href="https://www.revenuecat.com/privacy/">RevenueCat</a> to show the lifetime offer, verify purchases, check Pro access, restore purchases and handle refunds or purchase support.</p>
+        <p>RevenueCat processes an anonymous app user ID for guests or your account ID when signed in, along with purchase history, transaction identifiers, receipt information and technical details such as app and operating system versions. These checks can run when you open the app, even if you have not purchased Pro. We check purchase eligibility before cloud uploads. Your personal expense ledger is not part of purchase verification.</p>
+      </section>
 
-        <Section title="How We Use Your Data">
-          <p>Your data is used exclusively to provide the Application's core functionality:</p>
-          <ul>
-            <li>Storing and syncing your financial entries across your devices when you choose to sync</li>
-            <li>Associating your data with your account so you can recover it if needed</li>
-          </ul>
-          <p>We do <strong>not</strong> use your data for advertising, analytics, profiling, or any purpose beyond operating the Application.</p>
-        </Section>
+      <section>
+        <h2>Features you choose to use</h2>
+        <p><strong>Contacts.</strong> With permission, you can import selected contacts to track balances. A contact record can include a name, phone number, email, device contact identifier and notes. You can also enter a contact manually.</p>
+        <p><strong>Notifications and widgets.</strong> With your permission, CentRail schedules bill reminders locally. Notifications can show payment details on your Lock Screen. Adding a budget widget can display amounts from your active profile on the Home Screen.</p>
+        <p><strong>Apple Pay logging.</strong> If you set up a Wallet automation in Shortcuts, it can pass details such as the amount, currency and merchant to CentRail. The app uses these details to record an expense or queue it for review. Saved expenses follow the same backup rules as manual entries.</p>
+        <p><strong>Exchange rates and reports.</strong> Live rates use a currency data request to <a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net">jsDelivr</a>, which receives the requested currency and network information such as your IP address. You can enter a rate manually. When you export an Excel file, the apps or people you share it with control their copies.</p>
+        <p>You can change contact and notification permissions in iPhone Settings, remove widgets from your Home Screen and disable Wallet automations in Shortcuts.</p>
+      </section>
 
-        <Section title="No Tracking. No Ads.">
-          <p>CentRail does not track you. There are no advertising SDKs, no behavioural analytics, and no third-party data brokers involved. Your financial data is yours — we have no interest in monetising it.</p>
-        </Section>
+      <section>
+        <h2>Service providers and data use</h2>
+        <p>We use information to run CentRail, support users and maintain access to purchases. We don’t sell personal data or use financial entries for advertising. Service providers may process operational information, such as IP addresses, app versions and request logs, when serving the website, app updates or online features. CentRail uses <a href="https://expo.dev/privacy">Expo</a> for app infrastructure.</p>
+        <p>If you email support, we use your address and message to respond. We may disclose information as required by law. Apple handles Apple Account and App Store information under its <a href="https://www.apple.com/legal/privacy/">privacy policy</a>.</p>
+      </section>
 
-        <Section title="Third-Party Sharing">
-          <p>We do <strong>not</strong> sell, rent, or share your personal information with third parties for their own purposes.</p>
-          <p>The Application uses Expo as a development platform. Expo may process minimal technical data (such as crash reports) under its own privacy policy: <a href="https://expo.io/privacy" target="_blank" rel="noopener noreferrer">expo.io/privacy</a>.</p>
-          <p>We may disclose information only if required by law (e.g. a valid legal order), and solely to the extent required.</p>
-        </Section>
+      <section id="delete">
+        <h2>Retention and account deletion</h2>
+        <p>You can edit or delete individual records in the app. We keep account information and cloud records while your account is active. To permanently delete a signed-in account and its associated cloud records, open <strong>CentRail → Settings → Delete Account</strong> and confirm. Save any records you need first. This action cannot be undone.</p>
+        <p><strong>If you used Sign in with Apple,</strong> the Apple connection is a separate manual step. After deleting your CentRail account, open <strong>iPhone Settings → your name → Sign in with Apple</strong>, choose CentRail, tap Delete and confirm. See <a href="https://support.apple.com/en-us/102571">Apple’s instructions</a>. Removing the Apple connection alone does not delete your CentRail data.</p>
+        <p>Deleting the account does not remove copies you exported or data stored separately on other devices. Apple and RevenueCat may retain transaction records for purchase verification, refunds and legal obligations. For help accessing, correcting or deleting your information, contact us below.</p>
+      </section>
 
-        <Section title="Data Storage & Security">
-          <p>Your data is stored on your device first. If you create an account and choose to sync, your data is stored securely on our servers and tied to your account. We apply appropriate technical and organisational safeguards to protect it.</p>
-          <p>You can request deletion of all your account data at any time by contacting us at <a href="mailto:hello@centrail.app">hello@centrail.app</a>. We will action your request promptly.</p>
-        </Section>
-
-        <Section title="Data Retention">
-          <p>We retain your data for as long as your account is active. If you delete your account, all associated data is permanently removed from our servers.</p>
-        </Section>
-
-        <Section title="Children">
-          <p>The Application is not directed at children under 13. We do not knowingly collect information from anyone under 13. If you believe a child has provided us with personal data, please contact us and we will delete it immediately.</p>
-        </Section>
-
-        <Section title="Changes to This Policy">
-          <p>We may update this policy from time to time. Any changes will be posted on this page with an updated effective date. Continued use of the Application after changes constitutes acceptance of the updated policy.</p>
-        </Section>
-
-        <Section title="Contact Us">
-          <p>Questions about this privacy policy? Reach us at{" "}
-            <a href="mailto:hello@centrail.app">hello@centrail.app</a>.
-          </p>
-        </Section>
-      </article>
-
-      <style>{`
-        article p        { margin-bottom: 1rem; line-height: 1.75; }
-        article ul       { margin: 0.75rem 0 1rem 1.5rem; list-style: disc; }
-        article li       { margin-bottom: 0.4rem; line-height: 1.7; }
-        article strong   { color: #0f172a; }
-        article a        { color: #2563eb; text-decoration: underline; text-underline-offset: 3px; }
-        article a:hover  { color: #1d4ed8; }
-      `}</style>
-    </div>
-  );
-}
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="mt-10">
-      <h2 className="mb-4 text-xl font-bold text-slate-900">{title}</h2>
-      <div className="space-y-3">{children}</div>
-    </section>
+      <section>
+        <h2>Children</h2>
+        <p>CentRail is not directed to children under 13. We do not knowingly collect their personal information. Please contact us if you believe a child has provided us with personal data so we can remove it.</p>
+      </section>
+    </Policy>
   );
 }

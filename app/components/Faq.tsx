@@ -1,148 +1,33 @@
-"use client";
+import Link from "next/link";
+import { support } from "./AppStoreButtons";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { FadeUp } from "./motion";
-
-const FAQS = [
-  {
-    q: 'How is my monthly "Spent" amount calculated?',
-    a: "It combines three sources: expenses you logged under any category this month, money sent in transactions, and recurring payments whose due date has already passed this month (prorated for daily and weekly frequencies).",
-  },
-  {
-    q: "What happens when I go over my budget?",
-    a: 'The progress bar turns red and the remaining balance shows a negative "Over" amount. No data is deleted — you can raise your budget at any time by tapping the budget card.',
-  },
-  {
-    q: "How do recurring payments work?",
-    a: "Daily recurrings count every day elapsed this month. Weekly ones count each weekly occurrence that has passed. Monthly recurrings count once if the payment day has passed. Yearly ones count only in the renewal month.",
-  },
-  {
-    q: "Can I use multiple currencies?",
-    a: "Yes. Each expense, transaction, and recurring can have its own currency. Set a default currency in Settings → Default Currency so new entries are pre-filled for you.",
-  },
-  {
-    q: "How do I set or change my budget?",
-    a: 'Tap the budget card on the Home screen. If no budget exists you will see a "Set Monthly Budget" prompt. Each budget is tied to a calendar month — changing it mid-month updates the current month only.',
-  },
-  {
-    q: "What is the difference between Expenses and Transactions?",
-    a: "Expenses are personal spending entries organised by category (food, transport, etc.). Transactions are money movements between you and a customer or contact — sent or received.",
-  },
-  {
-    q: "How do I pause or stop a recurring payment?",
-    a: "Open the Recurrings tab, tap the subscription, then choose Pause or Disable. Paused recurrings are excluded from all spending totals until you resume them.",
-  },
-  {
-    q: "Will my data be lost if I sign out?",
-    a: "No. All data is stored in the cloud and tied to your account. Sign back in at any time to restore everything.",
-  },
-  {
-    q: 'What does "Delete Account" do?',
-    a: "It permanently erases your account and all associated data — budgets, expenses, transactions, and recurrings. This cannot be undone. Export any data you need before proceeding.",
-  },
+const questions = [
+  ["Do I need an account or a bank connection?", "No. Choose Continue without account to use Guest mode. You can record expenses offline and keep them on your iPhone. Guest records stay local, so removing the app can erase them."],
+  ["How is my remaining budget calculated?", "Set a budget for the month on the Home screen. CentRail counts expenses, money sent to contacts and active recurring payments as they come due in that currency. Future bills are shown separately. Tap your budget to change it at any time."],
+  ["When will I get a bill reminder?", "Allow notifications and keep the payment active. CentRail schedules the next reminder for 9 AM local time on the due date. Open the app periodically to keep reminders current. Pausing a payment in CentRail only changes your tracking. You’ll still need to contact the provider to cancel a service."],
+  ["What happens to my records if I’m over a free limit?", "You can still see and edit your existing records and keep adding transactions for existing contacts. The limits apply when adding or importing contacts, creating custom categories or adding recurring payments. Paused and disabled payments still count toward the limit."],
+  ["Can I use Apple Pay to log expenses?", "With Pro on iOS 17 or later, open Settings → Apple Pay Logging and follow the Shortcuts setup guide. Your Wallet automation passes payment details to CentRail. If the amount or currency is unclear, you can review the import before saving it."],
+  ["Does Pro renew? How do I restore it?", "Pro is a single lifetime purchase through Apple. It never renews. On a new iPhone, use the same Apple Account and CentRail profile, then open Settings → CentRail Pro → Restore Purchases. Restoring the purchase and recovering your financial records are separate steps."],
+  ["How do backups work?", "Cloud uploads require a signed-in profile with its own lifetime purchase. Use Settings → Sync with Cloud before changing phones. Signing out keeps local records on the device. You can recover an existing backup with the same account even without Pro."],
 ] as const;
-
-function PlusIcon({ open }: { open: boolean }) {
-  return (
-    <motion.div
-      animate={{ rotate: open ? 45 : 0 }}
-      transition={{ duration: 0.22, ease: [0.4, 0, 0.2, 1] }}
-      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white"
-    >
-      <svg
-        viewBox="0 0 14 14"
-        className="h-3.5 w-3.5 text-slate-500"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.8}
-        strokeLinecap="round"
-      >
-        <path d="M7 2v10M2 7h10" />
-      </svg>
-    </motion.div>
-  );
-}
-
-function FaqItem({ q, a, index }: { q: string; a: string; index: number }) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <motion.div
-      className="border-t border-slate-100 last:border-b"
-      initial={false}
-    >
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className="group flex w-full items-start gap-5 py-7 text-left"
-        aria-expanded={open}
-      >
-        {/* Index number */}
-        <span className="mt-1 shrink-0 font-mono text-[11px] font-medium tracking-wider text-slate-300 select-none">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-
-        {/* Question */}
-        <span className="flex-1 text-[17px] font-semibold leading-snug text-slate-900 transition-colors duration-150 group-hover:text-black sm:text-[19px]">
-          {q}
-        </span>
-
-        <PlusIcon open={open} />
-      </button>
-
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            key="answer"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
-            style={{ overflow: "hidden" }}
-          >
-            <p className="pb-8 pl-13 pr-12 text-[15px] leading-relaxed text-slate-500 sm:text-base">
-              {a}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
-  );
-}
 
 export function FaqSection() {
   return (
-    <section id="faq" className="bg-white py-24 sm:py-32 scroll-mt-20">
-      <div className="mx-auto max-w-4xl px-5 sm:px-8">
-
-        {/* Header */}
-        <FadeUp className="mb-16 sm:mb-20">
-          <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-slate-400">
-            FAQ
-          </p>
-          <h2 className="mt-4 text-5xl font-black tracking-tight text-slate-900 leading-[0.92] sm:text-6xl md:text-7xl">
-            Frequently<br />asked questions
-          </h2>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-slate-500">
-            Everything you need to know about CentRail. Can&apos;t find the answer?{" "}
-            <a
-              href="mailto:hello@centrail.app"
-              className="underline underline-offset-2 decoration-slate-300 hover:decoration-slate-500 transition-colors"
-            >
-              Reach out to our team.
-            </a>
-          </p>
-        </FadeUp>
-
-        {/* Accordion — each item animates in individually */}
-        <div>
-          {FAQS.map((item, i) => (
-            <FadeUp key={item.q} delay={i * 0.06}>
-              <FaqItem q={item.q} a={item.a} index={i} />
-            </FadeUp>
-          ))}
-        </div>
-
+    <section className="faq wrap section-space" id="faq" aria-labelledby="faq-heading">
+      <div>
+        <p className="eyebrow">FAQ</p>
+        <h2 id="faq-heading">Common<br /><em>questions.</em></h2>
+        <a className="inline-link" href={`mailto:${support}`}>Contact support</a>
+      </div>
+      <div className="questions">
+        {questions.map(([q, a]) => <details key={q}>
+          <summary>{q}</summary>
+          <p>{a}</p>
+        </details>)}
+        <details>
+          <summary>How do I delete my account?</summary>
+          <p>In CentRail, open Settings → Delete Account and confirm. If you used Sign in with Apple, you can also remove the connection in your Apple Account settings. See the <Link href="/privacy#delete">account deletion instructions</Link>.</p>
+        </details>
       </div>
     </section>
   );

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import Link from "next/link";
+import { AccountShell } from "../components/AccountShell";
 import { supabase } from "../lib/supabase";
 import { Colors } from "@/constants/colors";
 
@@ -39,60 +40,29 @@ function ErrorIcon() {
   );
 }
 
-function Shell({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-5" style={{ backgroundColor: C.background }}>
-      <div className="w-full max-w-md">
-        <div className="mb-10 text-center">
-          <a href="/" className="text-2xl font-bold tracking-tight" style={{ color: C.text }}>
-            Cent<span style={{ color: C.secondary }}>Rail</span>
-          </a>
-        </div>
-        <div
-          className="rounded-2xl p-8 sm:p-10"
-          style={{
-            backgroundColor: C.surfaceContainerLowest,
-            border: `1px solid ${C.border}`,
-            boxShadow: `0 20px 40px ${C.shadowModal}`,
-          }}
-        >
-          {children}
-        </div>
-        <p className="mt-8 text-center text-xs" style={{ color: C.textMuted }}>
-          &copy; {new Date().getFullYear()} CentRail. All rights reserved.
-        </p>
-      </div>
-    </div>
-  );
-}
-
 function ConfirmContent() {
   const searchParams = useSearchParams();
-  const [status, setStatus] = useState<Status>("verifying");
+  const [progress, setProgress] = useState<Status>("verifying");
   const [errorMessage, setErrorMessage] = useState("");
 
-  useEffect(() => {
-    const tokenHash = searchParams.get("token_hash");
-    const type = searchParams.get("type");
+  const tokenHash = searchParams.get("type") === "email" ? searchParams.get("token_hash") : null;
+  const status = tokenHash ? progress : "error";
 
-    if (!tokenHash || type !== "email") {
-      setStatus("error");
-      setErrorMessage("Invalid confirmation link. Please check your email and try again.");
-      return;
-    }
+  useEffect(() => {
+    if (!tokenHash) return;
 
     supabase.auth.verifyOtp({ token_hash: tokenHash, type: "email" }).then(({ error }) => {
       if (error) {
-        setStatus("error");
+        setProgress("error");
         setErrorMessage(error.message || "Verification failed. The link may have expired.");
       } else {
-        setStatus("success");
+        setProgress("success");
       }
     });
-  }, [searchParams]);
+  }, [tokenHash]);
 
   return (
-    <Shell>
+    <AccountShell>
       {status === "verifying" && (
         <div className="flex flex-col items-center gap-5 py-6 text-center">
           <Spinner />
@@ -123,13 +93,13 @@ function ConfirmContent() {
               Your account is verified. You can now open the CentRail app and sign in.
             </p>
           </div>
-          <a
+          <Link
             href="/"
             className="mt-3 flex w-full items-center justify-center rounded-xl py-3 text-sm font-semibold transition hover:opacity-90"
             style={{ backgroundColor: C.primary, color: C.textInverse }}
           >
             Back to home
-          </a>
+          </Link>
         </div>
       )}
 
@@ -138,9 +108,9 @@ function ConfirmContent() {
           <ErrorIcon />
           <div>
             <h1 className="text-xl font-bold" style={{ color: C.text }}>Verification failed</h1>
-            <p className="mt-2 text-sm leading-relaxed" style={{ color: C.textMuted }}>{errorMessage}</p>
+            <p className="mt-2 text-sm leading-relaxed" style={{ color: C.textMuted }}>{tokenHash ? errorMessage : "Invalid confirmation link. Please check your email and try again."}</p>
           </div>
-          <a
+          <Link
             href="/"
             className="mt-3 flex w-full items-center justify-center rounded-xl py-3 text-sm font-semibold transition hover:opacity-80"
             style={{
@@ -150,38 +120,16 @@ function ConfirmContent() {
             }}
           >
             Back to home
-          </a>
+          </Link>
         </div>
       )}
-    </Shell>
+    </AccountShell>
   );
 }
 
 export default function ConfirmPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-screen flex-col items-center justify-center px-5" style={{ backgroundColor: Colors.light.background }}>
-          <div className="w-full max-w-md">
-            <div className="mb-10 text-center">
-              <span className="text-2xl font-bold tracking-tight" style={{ color: Colors.light.text }}>
-                Cent<span style={{ color: Colors.light.secondary }}>Rail</span>
-              </span>
-            </div>
-            <div
-              className="flex flex-col items-center gap-5 rounded-2xl p-8 sm:p-10"
-              style={{
-                backgroundColor: Colors.light.surfaceContainerLowest,
-                border: `1px solid ${Colors.light.border}`,
-              }}
-            >
-              <Spinner />
-              <p className="text-sm" style={{ color: Colors.light.textMuted }}>Loading&hellip;</p>
-            </div>
-          </div>
-        </div>
-      }
-    >
+    <Suspense fallback={<AccountShell><div className="flex justify-center py-6"><Spinner /></div></AccountShell>}>
       <ConfirmContent />
     </Suspense>
   );

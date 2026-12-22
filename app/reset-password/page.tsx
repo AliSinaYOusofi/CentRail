@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import Link from "next/link";
+import { AccountShell } from "../components/AccountShell";
 import { supabase } from "../lib/supabase";
 import { Colors } from "@/constants/colors";
 
@@ -111,7 +112,7 @@ function PasswordInput({
         />
         <button
           type="button"
-          tabIndex={-1}
+          aria-label={visible ? "Hide password" : "Show password"}
           onClick={() => setVisible((v) => !v)}
           className="absolute right-3 top-1/2 -translate-y-1/2 transition"
           style={{ color: C.textMuted }}
@@ -125,60 +126,29 @@ function PasswordInput({
   );
 }
 
-function Shell({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex min-h-screen flex-col items-center justify-center px-5" style={{ backgroundColor: C.background }}>
-      <div className="w-full max-w-md">
-        <div className="mb-10 text-center">
-          <a href="/" className="text-2xl font-bold tracking-tight" style={{ color: C.text }}>
-            Cent<span style={{ color: C.secondary }}>Rail</span>
-          </a>
-        </div>
-        <div
-          className="rounded-2xl p-8 sm:p-10"
-          style={{
-            backgroundColor: C.surfaceContainerLowest,
-            border: `1px solid ${C.border}`,
-            boxShadow: `0 20px 40px ${C.shadowModal}`,
-          }}
-        >
-          {children}
-        </div>
-        <p className="mt-8 text-center text-xs" style={{ color: C.textMuted }}>
-          &copy; {new Date().getFullYear()} CentRail. All rights reserved.
-        </p>
-      </div>
-    </div>
-  );
-}
-
 function ResetContent() {
   const searchParams = useSearchParams();
-  const [stage, setStage] = useState<Stage>("verifying");
+  const [progress, setProgress] = useState<Stage>("verifying");
   const [errorMessage, setErrorMessage] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [formError, setFormError] = useState("");
 
-  useEffect(() => {
-    const tokenHash = searchParams.get("token_hash");
-    const type = searchParams.get("type");
+  const tokenHash = searchParams.get("type") === "recovery" ? searchParams.get("token_hash") : null;
+  const stage = tokenHash ? progress : "error";
 
-    if (!tokenHash || type !== "recovery") {
-      setStage("error");
-      setErrorMessage("Invalid reset link. Please request a new password reset from the app.");
-      return;
-    }
+  useEffect(() => {
+    if (!tokenHash) return;
 
     supabase.auth.verifyOtp({ token_hash: tokenHash, type: "recovery" }).then(({ error }) => {
       if (error) {
-        setStage("error");
+        setProgress("error");
         setErrorMessage(error.message || "This reset link has expired. Please request a new one.");
       } else {
-        setStage("form");
+        setProgress("form");
       }
     });
-  }, [searchParams]);
+  }, [tokenHash]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -193,15 +163,15 @@ function ResetContent() {
       return;
     }
 
-    setStage("submitting");
+    setProgress("submitting");
 
     const { error } = await supabase.auth.updateUser({ password });
 
     if (error) {
-      setStage("form");
+      setProgress("form");
       setFormError(error.message || "Failed to update password. Please try again.");
     } else {
-      setStage("success");
+      setProgress("success");
     }
   }
 
@@ -215,7 +185,7 @@ function ResetContent() {
     password.length < 8 ? "Too short" : password.length < 10 ? "Fair" : password.length < 12 ? "Good" : "Strong";
 
   return (
-    <Shell>
+    <AccountShell>
       {/* Verifying token */}
       {stage === "verifying" && (
         <div className="flex flex-col items-center gap-5 py-6 text-center">
@@ -330,13 +300,13 @@ function ResetContent() {
               Your password has been changed. You can now open the CentRail app and sign in with your new password.
             </p>
           </div>
-          <a
+          <Link
             href="/"
             className="mt-3 flex w-full items-center justify-center rounded-xl py-3 text-sm font-semibold transition hover:opacity-90"
             style={{ backgroundColor: C.primary, color: C.textInverse }}
           >
             Back to home
-          </a>
+          </Link>
         </div>
       )}
 
@@ -346,9 +316,9 @@ function ResetContent() {
           <ErrorIcon />
           <div>
             <h1 className="text-xl font-bold" style={{ color: C.text }}>Reset link invalid</h1>
-            <p className="mt-2 text-sm leading-relaxed" style={{ color: C.textMuted }}>{errorMessage}</p>
+            <p className="mt-2 text-sm leading-relaxed" style={{ color: C.textMuted }}>{tokenHash ? errorMessage : "Invalid reset link. Please request a new password reset from the app."}</p>
           </div>
-          <a
+          <Link
             href="/"
             className="mt-3 flex w-full items-center justify-center rounded-xl py-3 text-sm font-semibold transition hover:opacity-80"
             style={{
@@ -358,38 +328,16 @@ function ResetContent() {
             }}
           >
             Back to home
-          </a>
+          </Link>
         </div>
       )}
-    </Shell>
+    </AccountShell>
   );
 }
 
 export default function ResetPasswordPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-screen flex-col items-center justify-center px-5" style={{ backgroundColor: Colors.light.background }}>
-          <div className="w-full max-w-md">
-            <div className="mb-10 text-center">
-              <span className="text-2xl font-bold tracking-tight" style={{ color: Colors.light.text }}>
-                Cent<span style={{ color: Colors.light.secondary }}>Rail</span>
-              </span>
-            </div>
-            <div
-              className="flex flex-col items-center gap-5 rounded-2xl p-8 sm:p-10"
-              style={{
-                backgroundColor: Colors.light.surfaceContainerLowest,
-                border: `1px solid ${Colors.light.border}`,
-              }}
-            >
-              <Spinner />
-              <p className="text-sm" style={{ color: Colors.light.textMuted }}>Loading&hellip;</p>
-            </div>
-          </div>
-        </div>
-      }
-    >
+    <Suspense fallback={<AccountShell><div className="flex justify-center py-6"><Spinner /></div></AccountShell>}>
       <ResetContent />
     </Suspense>
   );
